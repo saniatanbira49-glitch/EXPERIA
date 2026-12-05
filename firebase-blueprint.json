@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account identity and role status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Complete student career and placement profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "college": { "type": "string" },
+        "degree": { "type": "string" },
+        "department": { "type": "string" },
+        "year": { "type": "string" },
+        "cgpa": { "type": "string" },
+        "location": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "skills": { "type": "array" },
+        "interests": { "type": "array" },
+        "careerGoals": { "type": "string" },
+        "experience": { "type": "string" },
+        "projects": { "type": "array" },
+        "certifications": { "type": "array" },
+        "resumeScore": { "type": "number" },
+        "placementScore": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "fullName", "email"]
+    },
+    "ResumeAnalysis": {
+      "title": "ResumeAnalysis",
+      "description": "Structured AI analysis of an uploaded student resume.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "score": { "type": "number" },
+        "detectedSkills": { "type": "array" },
+        "technicalSkills": { "type": "array" },
+        "softSkills": { "type": "array" },
+        "strengths": { "type": "array" },
+        "areasToImprove": { "type": "array" },
+        "recommendedImprovements": { "type": "array" },
+        "careerCompatibility": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "score"]
+    },
+    "CareerMatchRecord": {
+      "title": "CareerMatchRecord",
+      "description": "Personalized career recommendation records.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matches": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "matches"]
+    },
+    "SkillGapRecord": {
+      "title": "SkillGapRecord",
+      "description": "Evaluated skill gaps comparing student skills to career requirements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "careerId": { "type": "string" },
+        "skillGaps": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "skillGaps"]
+    },
+    "RoadmapRecord": {
+      "title": "RoadmapRecord",
+      "description": "Personalized multi-phase learning roadmap with progress tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetCareer": { "type": "string" },
+        "modules": { "type": "array" },
+        "progressPercent": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "modules"]
+    },
+    "InterviewSession": {
+      "title": "InterviewSession",
+      "description": "Mock interview drill and AI evaluation records.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string" },
+        "interviewType": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "evaluations": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["sessionId", "userId"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Campus drive and internship opportunities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "role": { "type": "string" },
+        "company": { "type": "string" },
+        "location": { "type": "string" },
+        "workType": { "type": "string" },
+        "stipendOrSalary": { "type": "string" },
+        "requiredSkills": { "type": "array" },
+        "matchPercentage": { "type": "number" },
+        "deadline": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "role", "company"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Experia AI conversation session records.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["sessionId", "userId", "messages"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account registration documents."
+    },
+    "/profiles/{userId}": {
+      "schema": "Profile",
+      "description": "Personalized student career, skills, and academic profile."
+    },
+    "/resumes/{resumeId}": {
+      "schema": "ResumeAnalysis",
+      "description": "Resume AI analysis reports."
+    },
+    "/careerMatches/{userId}": {
+      "schema": "CareerMatchRecord",
+      "description": "AI career match trajectories for the student."
+    },
+    "/skillGaps/{userId}": {
+      "schema": "SkillGapRecord",
+      "description": "Skill gap analysis comparing student to target career."
+    },
+    "/roadmaps/{userId}": {
+      "schema": "RoadmapRecord",
+      "description": "Personalized 8-week career roadmap."
+    },
+    "/interviews/{userId}/sessions/{sessionId}": {
+      "schema": "InterviewSession",
+      "description": "Student mock interview drill sessions."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": "Opportunity",
+      "description": "Campus recruitment and internship listings."
+    },
+    "/chatSessions/{userId}/sessions/{sessionId}": {
+      "schema": "ChatSession",
+      "description": "Experia AI conversation history."
+    }
+  }
+}

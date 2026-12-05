@@ -1,0 +1,8 @@
+{
+  "name": "EXPERIA - AI-Powered Bilingual Career & Placement Navigator",
+  "description": "An AI-powered bilingual career and placement navigator transforming college students' skills into personalized career paths, learning roadmaps, interview prep, and placement readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
